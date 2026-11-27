@@ -1,663 +1,689 @@
-<html>
+<!doctype html>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0a09" media="(prefers-color-scheme: dark)" />
     <title>Advent, Christmas and other shape note tunes of the season</title>
-    <link rel="stylesheet" type="text/css" href="christmas.css?v=4" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&amp;display=swap"
+    />
+    <link rel="stylesheet" href="christmas.css?v=5" />
   </head>
 
   <body>
-    <h3>
-      <a name="title"></a>Advent, Christmas and other shape note tunes of the
-      season
-    </h3>
-    <h4>
-      From the 2025 and 1991 editions of <i>The Sacred Harp</i>, <br />Revised
-      Cooper Edition of <i>The Sacred Harp</i> (2012), <br />and
-      <i>The Shenandoah Harmony</i> (2012)
-    </h4>
-    <p class="quote">
-      <b
-        ><i
-          >If angels sung a Savior’s birth, we well may imitate their mirth.</i
-        ></b
-      >
-    </p>
+    <a class="skip-link" href="#tune-list">Skip to the tune list</a>
+    <main>
+      <header class="page-intro">
+        <h1 id="title">
+          Advent, Christmas and other shape note tunes of the season
+        </h1>
+        <p>
+          From the 2025 and 1991 editions of <i>The Sacred Harp</i>, the Revised
+          Cooper Edition of <i>The Sacred Harp</i> (2012), and
+          <i>The Shenandoah Harmony</i> (2012).
+        </p>
+        <p class="quote">
+          If angels sung a Savior’s birth, we well may imitate their mirth.
+        </p>
+      </header>
 
-    <div class="tune-table-controls" hidden>
-      <div class="tune-table-field">
-        <label for="tune-book">Tune book</label>
-        <select id="tune-book" aria-controls="seasonal-tunes">
-          <option value="0">All tune books</option>
-          <option value="1" selected>2025 Edition</option>
-          <option value="2">1991 Edition</option>
-          <option value="3">Cooper</option>
-          <option value="4">Shenandoah</option>
-        </select>
+      <div class="tune-table-controls" hidden>
+        <div class="tune-table-field">
+          <label for="tune-book">Tune book</label>
+          <select id="tune-book" name="book" aria-controls="seasonal-tunes" autocomplete="off">
+            <option value="0">All tune books</option>
+            <option value="1" selected>2025 Edition</option>
+            <option value="2">1991 Edition</option>
+            <option value="3">Cooper</option>
+            <option value="4">Shenandoah</option>
+          </select>
+        </div>
+        <span id="tune-count" role="status"></span>
       </div>
-      <span id="tune-count" role="status"></span>
-    </div>
+      <p id="tune-scroll-hint" class="scroll-hint" hidden>
+        Scroll horizontally to see more columns.
+      </p>
 
-    <div
-      class="tune-table-scroll"
-      role="region"
-      aria-label="Seasonal tunes"
-      tabindex="0"
-    >
-      <table id="seasonal-tunes">
-        <thead>
-          <tr>
-            <th scope="col">Tune name</th>
-            <th scope="col">2025 Edition</th>
-            <th scope="col">1991 Edition</th>
-            <th scope="col">Cooper</th>
-            <th scope="col">Shenandoah</th>
-            <th scope="col">Text hints</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Angel’s Hymn</td>
-            <td>–</td>
-            <td>–</td>
-            <td>–</td>
-            <td>5t</td>
-            <td>“The Virgin’s promised son is born…” </td>
-          </tr>
-          <tr>
-            <td>Anthem on the Beginning</td>
-            <td>553</td>
-            <td>553</td>
-            <td>–</td>
-            <td>–</td>
-            <td>“In the beginning was the Word.”</td>
-          </tr>
-          <tr>
-            <td>Anthem on the Savior</td>
-            <td>-</td>
-            <td>355</td>
-            <td>–</td>
-            <td>–</td>
-            <td>
-              “He … was born of the Virgin Mary, and was cradled in a manger.”
-            </td>
-          </tr>
-          <tr>
-            <td>Babe of Bethlehem</td>
-            <td>–</td>
-            <td>–</td>
-            <td>–</td>
-            <td>103</td>
-            <td>
-              “But in the hay the stranger lay with swaddling bands around
-              him.” 
-            </td>
-          </tr>
-          <tr>
-            <td>Bennington</td>
-            <td>–</td>
-            <td>–</td>
-            <td>–</td>
-            <td>408t</td>
-            <td>“Shepherds, rejoice! lift up your eyes…” </td>
-          </tr>
-          <tr>
-            <td>Bonnie Doon</td>
-            <td>–</td>
-            <td>–</td>
-            <td>–</td>
-            <td>332</td>
-            <td>“It is the Star of Bethlehem…” </td>
-          </tr>
-          <tr>
-            <td>Boston</td>
-            <td>–</td>
-            <td>–</td>
-            <td>–</td>
-            <td>245</td>
-            <td>“Methinks I see a heav’nly host of angels on thei wing…”</td>
-          </tr>
-          <tr>
-            <td>Carol</td>
-            <td>–</td>
-            <td>–</td>
-            <td>–</td>
-            <td>448</td>
-            <td>“While shepherds watched their flocks by night…” </td>
-          </tr>
-          <tr>
-            <td>Charlston</td>
-            <td>–</td>
-            <td>–</td>
-            <td>–</td>
-            <td>262</td>
-            <td>“While shepherds watched their flocks by night…” </td>
-          </tr>
-          <tr>
-            <td>Christmas Anthem</td>
-            <td>225</td>
-            <td>225</td>
-            <td>225</td>
-            <td>–</td>
-            <td>“Angelic armies tune their harps…”</td>
-          </tr>
-          <tr>
-            <td>Christmas Hymn</td>
-            <td>–</td>
-            <td>–</td>
-            <td>–</td>
-            <td>387</td>
-            <td>“Then let us be merry, cast sorrow away…” </td>
-          </tr>
-          <tr>
-            <td>Cookham</td>
-            <td>-</td>
-            <td>81b</td>
-            <td>–</td>
-            <td>–</td>
-            <td>“’Hark!’ the herald angels sing…”</td>
-          </tr>
-          <tr>
-            <td>Easton</td>
-            <td>259</td>
-            <td>–</td>
-            <td>–</td>
-            <td>–</td>
-            <td>“What dost thou see, O watchman?”</td>
-          </tr>
-          <tr>
-            <td>Frewsburgh</td>
-            <td>–</td>
-            <td>–</td>
-            <td>–</td>
-            <td>50</td>
-            <td>“To shepherds, as they watched by night…” </td>
-          </tr>
-          <tr>
-            <td>Georgia</td>
-            <td>–</td>
-            <td>–</td>
-            <td>–</td>
-            <td>386</td>
-            <td>“Hark! Hark! what news the angels bring…” </td>
-          </tr>
-          <tr>
-            <td>Glory Shone Around</td>
-            <td>–</td>
-            <td>–</td>
-            <td>98</td>
-            <td>180</td>
-            <td>“While shepherds watched their flocks by night…”</td>
-          </tr>
-          <tr>
-            <td>Hark, Hark</td>
-            <td>–</td>
-            <td>–</td>
-            <td>–</td>
-            <td>111</td>
-            <td>“Hark! Hark! what news the angels bring…” </td>
-          </tr>
-          <tr>
-            <td>Hull</td>
-            <td>–</td>
-            <td>–</td>
-            <td>–</td>
-            <td>139</td>
-            <td>“The promised Son to us is giv’n…” </td>
-          </tr>
-          <tr>
-            <td>Joyful News</td>
-            <td>–</td>
-            <td>–</td>
-            <td>244</td>
-            <td>–</td>
-            <td>“Joy to the world! The Lord is come!”</td>
-          </tr>
-          <tr>
-            <td>Jubilee</td>
-            <td>144</td>
-            <td>144</td>
-            <td>144</td>
-            <td>–</td>
-            <td>
-              “Glory, honor and salvation: Christ, the Lord is come to reign”
-            </td>
-          </tr>
-          <tr>
-            <td>Judea</td>
-            <td>–</td>
-            <td>–</td>
-            <td>–</td>
-            <td>388</td>
-            <td>“A virgin unspotted the prophet fortold…” </td>
-          </tr>
-          <tr>
-            <td>Martyrs</td>
-            <td>–</td>
-            <td>–</td>
-            <td>–</td>
-            <td>374</td>
-            <td>“The year rolls round and steals away” (new year’s)</td>
-          </tr>
-          <tr>
-            <td>Messiah</td>
-            <td>131t</td>
-            <td>131t</td>
-            <td>131t</td>
-            <td>–</td>
-            <td>“He comes, He comes!”</td>
-          </tr>
-          <tr>
-            <td>Milford</td>
-            <td>273</td>
-            <td>273</td>
-            <td>–</td>
-            <td>–</td>
-            <td>
-              “If angels sung a Savior’s birth…we well may imitate their mirth”
-              <sup class="footnote-ref">
-                <a
-                  id="milford"
-                  href="#milford-note"
-                  role="doc-noteref"
-                  aria-label="Footnote 1"
-                  >1</a
-                >
-              </sup>
-            </td>
-          </tr>
-          <tr>
-            <td>Morning Star</td>
-            <td>–</td>
-            <td>–</td>
-            <td>–</td>
-            <td>220</td>
-            <td>“How spendid shines the morning star…”</td>
-          </tr>
-          <tr>
-            <td>Nativity</td>
-            <td>350</td>
-            <td>350</td>
-            <td>–</td>
-            <td>–</td>
-            <td>A Christmas title</td>
-          </tr>
-          <tr>
-            <td>New Bethlehem</td>
-            <td>–</td>
-            <td>–</td>
-            <td>–</td>
-            <td>252</td>
-            <td>“While shepherds watched their flocks by night…”</td>
-          </tr>
-          <tr>
-            <td>Newbury</td>
-            <td>453</td>
-            <td>–</td>
-            <td>–</td>
-            <td>-</td>
-            <td>
-              “If angels sung a Savior’s birth…we well may imitate their mirth”
-              <sup class="footnote-ref">
-                <a
-                  id="newbury"
-                  href="#milford-note"
-                  role="doc-noteref"
-                  aria-label="Footnote 1"
-                  >1</a
-                >
-              </sup>
-            </td>
-          </tr>
-          <tr>
-            <td>New Hosanna</td>
-            <td>412</td>
-            <td>412</td>
-            <td>412</td>
-            <td>–</td>
-            <td>“Hail the morn for unto us a Savior’s born.”</td>
-          </tr>
-          <tr>
-            <td>Northborough</td>
-            <td>–</td>
-            <td>–</td>
-            <td>–</td>
-            <td>214</td>
-            <td>“Behold the spendor, hear the shout…” </td>
-          </tr>
-          <tr>
-            <td>Northfield</td>
-            <td>155</td>
-            <td>155</td>
-            <td>155</td>
-            <td>–</td>
-            <td>“How long must this bright hour delay?”</td>
-          </tr>
-          <tr>
-            <td>Oxford</td>
-            <td>306</td>
-            <td>306</td>
-            <td>306</td>
-            <td>–</td>
-            <td>“Shepherds, rejoice! lift up your eyes…” </td>
-          </tr>
-          <tr>
-            <td>Plenary</td>
-            <td>162</td>
-            <td>162</td>
-            <td>162</td>
-            <td>–</td>
-            <td>“Auld Lang Syne” is often sung to this tune</td>
-          </tr>
-          <tr>
-            <td>Portuguese Hymn</td>
-            <td>-</td>
-            <td>223</td>
-            <td>223</td>
-            <td>–</td>
-            <td>“Haste with songs of triumph, to Bethlehem haste… “</td>
-          </tr>
-          <tr>
-            <td>Rapturous Scene</td>
-            <td>–</td>
-            <td>–</td>
-            <td>–</td>
-            <td>62</td>
-            <td>
-              “Hark, how cherubic armies shout and glory leads the song!” 
-            </td>
-          </tr>
-          <tr>
-            <td>Raymond</td>
-            <td>441</td>
-            <td>441</td>
-            <td>
-              <sup class="footnote-ref">
-                <a
-                  id="raymond"
-                  href="#raymond-note"
-                  role="doc-noteref"
-                  aria-label="Footnote 2"
-                  >2</a
-                >
-              </sup>
-            </td>
-            <td>–</td>
-            <td>“Hark, the glad sound! the Savior comes…”</td>
-          </tr>
-          <tr>
-            <td>Redemption</td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td>457</td>
-            <td>“Mary, the wondrous virgin, bears”</td>
-          </tr>
-          <tr>
-            <td>Rejoice</td>
-            <td>–</td>
-            <td>–</td>
-            <td>433</td>
-            <td>–</td>
-            <td>“Shepherds, rejoice! lift up your eyes…” </td>
-          </tr>
-          <tr>
-            <td>Royal Band, The</td>
-            <td>360</td>
-            <td>360</td>
-            <td>360</td>
-            <td>–</td>
-            <td>“The angels in glory repeat the glad story…”</td>
-          </tr>
-          <tr>
-            <td>
-              Shepherd’s Star, The
-              <sup class="footnote-ref">
-                <a
-                  id="shepherds-star"
-                  href="#star-east-note"
-                  role="doc-noteref"
-                  aria-label="Footnote 3"
-                  >3</a
-                >
-              </sup>
-            </td>
-            <td>–</td>
-            <td>–</td>
-            <td></td>
-            <td>81</td>
-            <td>“Hail the blest morn when the great mediator…”</td>
-          </tr>
-          <tr>
-            <td>Shepherds Arise</td>
-            <td>–</td>
-            <td>–</td>
-            <td>–</td>
-            <td>408b</td>
-            <td>“Shepherds arise! Be not afraid…”</td>
-          </tr>
-          <tr>
-            <td>Shepherds Rejoice</td>
-            <td>152</td>
-            <td>152</td>
-            <td>291</td>
-            <td>–</td>
-            <td>“Shepherds, rejoice! lift up your eyes…” </td>
-          </tr>
-          <tr>
-            <td>Sherburne</td>
-            <td>186</td>
-            <td>186</td>
-            <td>186</td>
-            <td>–</td>
-            <td>“While shepherds watched their flocks by night…”</td>
-          </tr>
-          <tr>
-            <td>Shiloh</td>
-            <td>–</td>
-            <td>–</td>
-            <td>–</td>
-            <td>438b</td>
-            <td>“Methinks I see a heav’nly host of angels on their wing…”</td>
-          </tr>
-          <tr>
-            <td>Shining Star</td>
-            <td>-</td>
-            <td>461</td>
-            <td></td>
-            <td>–</td>
-            <td>“While shepherds watched their flocks by night…”</td>
-          </tr>
-          <tr>
-            <td>Sky, The</td>
-            <td>–</td>
-            <td>–</td>
-            <td>389</td>
-            <td>–</td>
-            <td>“Join the full chorus of the sky.”</td>
-          </tr>
-          <tr>
-            <td>Sounding Joy</td>
-            <td>–</td>
-            <td>–</td>
-            <td>–</td>
-            <td>272</td>
-            <td>“Joy to the earth, the Savior reigns”</td>
-          </tr>
-          <tr>
-            <td>
-              Star in the East (Major)
-              <sup class="footnote-ref">
-                <a
-                  id="stareast"
-                  href="#star-east-note"
-                  role="doc-noteref"
-                  aria-label="Footnote 3"
-                  >3</a
-                >
-              </sup>
-            </td>
-            <td>51</td>
-            <td>–</td>
-            <td>175</td>
-            <td>81</td>
-            <td>“Go worship the Babe in the manger”</td>
-          </tr>
-          <tr>
-            <td>
-              Star in the East (Minor)
-              <sup class="footnote-ref">
-                <a
-                  id="stareast-minor"
-                  href="#star-east-note"
-                  role="doc-noteref"
-                  aria-label="Footnote 3"
-                  >3</a
-                >
-              </sup>
-            </td>
-            <td>–</td>
-            <td>–</td>
-            <td>–</td>
-            <td>132</td>
-            <td>“Go worship the Babe in the manger”</td>
-          </tr>
-          <tr>
-            <td>Voice to the Shepherds</td>
-            <td>–</td>
-            <td>–</td>
-            <td>–</td>
-            <td>239</td>
-            <td>“Go, shepherds and visit the wonder…” </td>
-          </tr>
-          <tr>
-            <td>Wabash</td>
-            <td>–</td>
-            <td>–</td>
-            <td>–</td>
-            <td>61</td>
-            <td>A winter song: “’Tis winter now…”</td>
-          </tr>
-          <tr>
-            <td>Walworth</td>
-            <td>–</td>
-            <td>–</td>
-            <td>–</td>
-            <td>54</td>
-            <td>“Christians, awake! Salute the happy morn”</td>
-          </tr>
-          <tr>
-            <td>Winter</td>
-            <td>38</td>
-            <td>38</td>
-            <td>–</td>
-            <td>–</td>
-            <td>A Winter/Spring text</td>
-          </tr>
-          <tr>
-            <td>Wonder, The</td>
-            <td>–</td>
-            <td>–</td>
-            <td>292</td>
-            <td>–</td>
-            <td>A meditation on “The love of God unspeakable—’tis a wonder”</td>
-          </tr>
-          <tr>
-            <td>Wondrous Love</td>
-            <td>159</td>
-            <td>159</td>
-            <td>159</td>
-            <td>–</td>
-            <td>
-              “When I was sinking down, Christ laid aside his crown for my
-              soul.”
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+      <div
+        id="tune-list"
+        class="tune-table-scroll"
+        role="region"
+        aria-label="Seasonal tunes"
+        tabindex="0"
+      >
+        <table
+          id="seasonal-tunes"
+          aria-label="Seasonal tunes by tune book"
+          aria-describedby="page-number-key"
+        >
+          <thead>
+            <tr>
+              <th scope="col">Tune name</th>
+              <th scope="col">2025 Edition</th>
+              <th scope="col">1991 Edition</th>
+              <th scope="col">Cooper</th>
+              <th scope="col">Shenandoah</th>
+              <th scope="col">Text hints</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Angel’s Hymn</th>
+              <td>–</td>
+              <td>–</td>
+              <td>–</td>
+              <td>5t</td>
+              <td>“The Virgin’s promised son is born…” </td>
+            </tr>
+            <tr>
+              <th scope="row">Anthem on the Beginning</th>
+              <td>553</td>
+              <td>553</td>
+              <td>–</td>
+              <td>–</td>
+              <td>“In the beginning was the Word.”</td>
+            </tr>
+            <tr>
+              <th scope="row">Anthem on the Savior</th>
+              <td>-</td>
+              <td>355</td>
+              <td>–</td>
+              <td>–</td>
+              <td>
+                “He … was born of the Virgin Mary, and was cradled in a manger.”
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Babe of Bethlehem</th>
+              <td>–</td>
+              <td>–</td>
+              <td>–</td>
+              <td>103</td>
+              <td>
+                “But in the hay the stranger lay with swaddling bands around
+                him.” 
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Bennington</th>
+              <td>–</td>
+              <td>–</td>
+              <td>–</td>
+              <td>408t</td>
+              <td>“Shepherds, rejoice! lift up your eyes…” </td>
+            </tr>
+            <tr>
+              <th scope="row">Bonnie Doon</th>
+              <td>–</td>
+              <td>–</td>
+              <td>–</td>
+              <td>332</td>
+              <td>“It is the Star of Bethlehem…” </td>
+            </tr>
+            <tr>
+              <th scope="row">Boston</th>
+              <td>–</td>
+              <td>–</td>
+              <td>–</td>
+              <td>245</td>
+              <td>“Methinks I see a heav’nly host of angels on thei wing…”</td>
+            </tr>
+            <tr>
+              <th scope="row">Carol</th>
+              <td>–</td>
+              <td>–</td>
+              <td>–</td>
+              <td>448</td>
+              <td>“While shepherds watched their flocks by night…” </td>
+            </tr>
+            <tr>
+              <th scope="row">Charlston</th>
+              <td>–</td>
+              <td>–</td>
+              <td>–</td>
+              <td>262</td>
+              <td>“While shepherds watched their flocks by night…” </td>
+            </tr>
+            <tr>
+              <th scope="row">Christmas Anthem</th>
+              <td>225</td>
+              <td>225</td>
+              <td>225</td>
+              <td>–</td>
+              <td>“Angelic armies tune their harps…”</td>
+            </tr>
+            <tr>
+              <th scope="row">Christmas Hymn</th>
+              <td>–</td>
+              <td>–</td>
+              <td>–</td>
+              <td>387</td>
+              <td>“Then let us be merry, cast sorrow away…” </td>
+            </tr>
+            <tr>
+              <th scope="row">Cookham</th>
+              <td>-</td>
+              <td>81b</td>
+              <td>–</td>
+              <td>–</td>
+              <td>“’Hark!’ the herald angels sing…”</td>
+            </tr>
+            <tr>
+              <th scope="row">Easton</th>
+              <td>259</td>
+              <td>–</td>
+              <td>–</td>
+              <td>–</td>
+              <td>“What dost thou see, O watchman?”</td>
+            </tr>
+            <tr>
+              <th scope="row">Frewsburgh</th>
+              <td>–</td>
+              <td>–</td>
+              <td>–</td>
+              <td>50</td>
+              <td>“To shepherds, as they watched by night…” </td>
+            </tr>
+            <tr>
+              <th scope="row">Georgia</th>
+              <td>–</td>
+              <td>–</td>
+              <td>–</td>
+              <td>386</td>
+              <td>“Hark! Hark! what news the angels bring…” </td>
+            </tr>
+            <tr>
+              <th scope="row">Glory Shone Around</th>
+              <td>–</td>
+              <td>–</td>
+              <td>98</td>
+              <td>180</td>
+              <td>“While shepherds watched their flocks by night…”</td>
+            </tr>
+            <tr>
+              <th scope="row">Hark, Hark</th>
+              <td>–</td>
+              <td>–</td>
+              <td>–</td>
+              <td>111</td>
+              <td>“Hark! Hark! what news the angels bring…” </td>
+            </tr>
+            <tr>
+              <th scope="row">Hull</th>
+              <td>–</td>
+              <td>–</td>
+              <td>–</td>
+              <td>139</td>
+              <td>“The promised Son to us is giv’n…” </td>
+            </tr>
+            <tr>
+              <th scope="row">Joyful News</th>
+              <td>–</td>
+              <td>–</td>
+              <td>244</td>
+              <td>–</td>
+              <td>“Joy to the world! The Lord is come!”</td>
+            </tr>
+            <tr>
+              <th scope="row">Jubilee</th>
+              <td>144</td>
+              <td>144</td>
+              <td>144</td>
+              <td>–</td>
+              <td>
+                “Glory, honor and salvation: Christ, the Lord is come to reign”
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Judea</th>
+              <td>–</td>
+              <td>–</td>
+              <td>–</td>
+              <td>388</td>
+              <td>“A virgin unspotted the prophet fortold…” </td>
+            </tr>
+            <tr>
+              <th scope="row">Martyrs</th>
+              <td>–</td>
+              <td>–</td>
+              <td>–</td>
+              <td>374</td>
+              <td>“The year rolls round and steals away” (new year’s)</td>
+            </tr>
+            <tr>
+              <th scope="row">Messiah</th>
+              <td>131t</td>
+              <td>131t</td>
+              <td>131t</td>
+              <td>–</td>
+              <td>“He comes, He comes!”</td>
+            </tr>
+            <tr>
+              <th scope="row">Milford</th>
+              <td>273</td>
+              <td>273</td>
+              <td>–</td>
+              <td>–</td>
+              <td>
+                “If angels sung a Savior’s birth…we well may imitate their mirth”
+                <sup class="footnote-ref">
+                  <a
+                    id="milford"
+                    href="#milford-note"
+                    role="doc-noteref"
+                    aria-label="Footnote 1"
+                    >1</a
+                  >
+                </sup>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Morning Star</th>
+              <td>–</td>
+              <td>–</td>
+              <td>–</td>
+              <td>220</td>
+              <td>“How spendid shines the morning star…”</td>
+            </tr>
+            <tr>
+              <th scope="row">Nativity</th>
+              <td>350</td>
+              <td>350</td>
+              <td>–</td>
+              <td>–</td>
+              <td>A Christmas title</td>
+            </tr>
+            <tr>
+              <th scope="row">New Bethlehem</th>
+              <td>–</td>
+              <td>–</td>
+              <td>–</td>
+              <td>252</td>
+              <td>“While shepherds watched their flocks by night…”</td>
+            </tr>
+            <tr>
+              <th scope="row">Newbury</th>
+              <td>453</td>
+              <td>–</td>
+              <td>–</td>
+              <td>-</td>
+              <td>
+                “If angels sung a Savior’s birth…we well may imitate their mirth”
+                <sup class="footnote-ref">
+                  <a
+                    id="newbury"
+                    href="#milford-note"
+                    role="doc-noteref"
+                    aria-label="Footnote 1"
+                    >1</a
+                  >
+                </sup>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">New Hosanna</th>
+              <td>412</td>
+              <td>412</td>
+              <td>412</td>
+              <td>–</td>
+              <td>“Hail the morn for unto us a Savior’s born.”</td>
+            </tr>
+            <tr>
+              <th scope="row">Northborough</th>
+              <td>–</td>
+              <td>–</td>
+              <td>–</td>
+              <td>214</td>
+              <td>“Behold the spendor, hear the shout…” </td>
+            </tr>
+            <tr>
+              <th scope="row">Northfield</th>
+              <td>155</td>
+              <td>155</td>
+              <td>155</td>
+              <td>–</td>
+              <td>“How long must this bright hour delay?”</td>
+            </tr>
+            <tr>
+              <th scope="row">Oxford</th>
+              <td>306</td>
+              <td>306</td>
+              <td>306</td>
+              <td>–</td>
+              <td>“Shepherds, rejoice! lift up your eyes…” </td>
+            </tr>
+            <tr>
+              <th scope="row">Plenary</th>
+              <td>162</td>
+              <td>162</td>
+              <td>162</td>
+              <td>–</td>
+              <td>“Auld Lang Syne” is often sung to this tune</td>
+            </tr>
+            <tr>
+              <th scope="row">Portuguese Hymn</th>
+              <td>-</td>
+              <td>223</td>
+              <td>223</td>
+              <td>–</td>
+              <td>“Haste with songs of triumph, to Bethlehem haste… “</td>
+            </tr>
+            <tr>
+              <th scope="row">Rapturous Scene</th>
+              <td>–</td>
+              <td>–</td>
+              <td>–</td>
+              <td>62</td>
+              <td>
+                “Hark, how cherubic armies shout and glory leads the song!” 
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Raymond</th>
+              <td>441</td>
+              <td>441</td>
+              <td>
+                <sup class="footnote-ref">
+                  <a
+                    id="raymond"
+                    href="#raymond-note"
+                    role="doc-noteref"
+                    aria-label="Footnote 2"
+                    >2</a
+                  >
+                </sup>
+              </td>
+              <td>–</td>
+              <td>“Hark, the glad sound! the Savior comes…”</td>
+            </tr>
+            <tr>
+              <th scope="row">Redemption</th>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>457</td>
+              <td>“Mary, the wondrous virgin, bears”</td>
+            </tr>
+            <tr>
+              <th scope="row">Rejoice</th>
+              <td>–</td>
+              <td>–</td>
+              <td>433</td>
+              <td>–</td>
+              <td>“Shepherds, rejoice! lift up your eyes…” </td>
+            </tr>
+            <tr>
+              <th scope="row">Royal Band, The</th>
+              <td>360</td>
+              <td>360</td>
+              <td>360</td>
+              <td>–</td>
+              <td>“The angels in glory repeat the glad story…”</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                Shepherd’s Star, The
+                <sup class="footnote-ref">
+                  <a
+                    id="shepherds-star"
+                    href="#star-east-note"
+                    role="doc-noteref"
+                    aria-label="Footnote 3"
+                    >3</a
+                  >
+                </sup>
+              </th>
+              <td>–</td>
+              <td>–</td>
+              <td></td>
+              <td>81</td>
+              <td>“Hail the blest morn when the great mediator…”</td>
+            </tr>
+            <tr>
+              <th scope="row">Shepherds Arise</th>
+              <td>–</td>
+              <td>–</td>
+              <td>–</td>
+              <td>408b</td>
+              <td>“Shepherds arise! Be not afraid…”</td>
+            </tr>
+            <tr>
+              <th scope="row">Shepherds Rejoice</th>
+              <td>152</td>
+              <td>152</td>
+              <td>291</td>
+              <td>–</td>
+              <td>“Shepherds, rejoice! lift up your eyes…” </td>
+            </tr>
+            <tr>
+              <th scope="row">Sherburne</th>
+              <td>186</td>
+              <td>186</td>
+              <td>186</td>
+              <td>–</td>
+              <td>“While shepherds watched their flocks by night…”</td>
+            </tr>
+            <tr>
+              <th scope="row">Shiloh</th>
+              <td>–</td>
+              <td>–</td>
+              <td>–</td>
+              <td>438b</td>
+              <td>“Methinks I see a heav’nly host of angels on their wing…”</td>
+            </tr>
+            <tr>
+              <th scope="row">Shining Star</th>
+              <td>-</td>
+              <td>461</td>
+              <td></td>
+              <td>–</td>
+              <td>“While shepherds watched their flocks by night…”</td>
+            </tr>
+            <tr>
+              <th scope="row">Sky, The</th>
+              <td>–</td>
+              <td>–</td>
+              <td>389</td>
+              <td>–</td>
+              <td>“Join the full chorus of the sky.”</td>
+            </tr>
+            <tr>
+              <th scope="row">Sounding Joy</th>
+              <td>–</td>
+              <td>–</td>
+              <td>–</td>
+              <td>272</td>
+              <td>“Joy to the earth, the Savior reigns”</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                Star in the East (Major)
+                <sup class="footnote-ref">
+                  <a
+                    id="stareast"
+                    href="#star-east-note"
+                    role="doc-noteref"
+                    aria-label="Footnote 3"
+                    >3</a
+                  >
+                </sup>
+              </th>
+              <td>51</td>
+              <td>–</td>
+              <td>175</td>
+              <td>81</td>
+              <td>“Go worship the Babe in the manger”</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                Star in the East (Minor)
+                <sup class="footnote-ref">
+                  <a
+                    id="stareast-minor"
+                    href="#star-east-note"
+                    role="doc-noteref"
+                    aria-label="Footnote 3"
+                    >3</a
+                  >
+                </sup>
+              </th>
+              <td>–</td>
+              <td>–</td>
+              <td>–</td>
+              <td>132</td>
+              <td>“Go worship the Babe in the manger”</td>
+            </tr>
+            <tr>
+              <th scope="row">Voice to the Shepherds</th>
+              <td>–</td>
+              <td>–</td>
+              <td>–</td>
+              <td>239</td>
+              <td>“Go, shepherds and visit the wonder…” </td>
+            </tr>
+            <tr>
+              <th scope="row">Wabash</th>
+              <td>–</td>
+              <td>–</td>
+              <td>–</td>
+              <td>61</td>
+              <td>A winter song: “’Tis winter now…”</td>
+            </tr>
+            <tr>
+              <th scope="row">Walworth</th>
+              <td>–</td>
+              <td>–</td>
+              <td>–</td>
+              <td>54</td>
+              <td>“Christians, awake! Salute the happy morn”</td>
+            </tr>
+            <tr>
+              <th scope="row">Winter</th>
+              <td>38</td>
+              <td>38</td>
+              <td>–</td>
+              <td>–</td>
+              <td>A Winter/Spring text</td>
+            </tr>
+            <tr>
+              <th scope="row">Wonder, The</th>
+              <td>–</td>
+              <td>–</td>
+              <td>292</td>
+              <td>–</td>
+              <td>A meditation on “The love of God unspeakable—’tis a wonder”</td>
+            </tr>
+            <tr>
+              <th scope="row">Wondrous Love</th>
+              <td>159</td>
+              <td>159</td>
+              <td>159</td>
+              <td>–</td>
+              <td>
+                “When I was sinking down, Christ laid aside his crown for my
+                soul.”
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p id="page-number-key" class="page-number-key">
+        <b>t</b> = top, <b>b</b> = bottom
+      </p>
 
-    <p>
-      Many contributors, witting or not, including Chris Brown, Paul Figura,
-      Rachel Hall, Tammy Heinsohn, Berkley Moore, Peter Ross, Terre Schill,
-      Samuel Sommers, Jenna Faith Strizak and Matthew Wojcik. Any and all errors
-      are mine, of course. And Samuel Sommers notes:
-    </p>
+      <section class="page-notes" aria-labelledby="notes-heading">
+        <h2 id="notes-heading">Notes and sources</h2>
+        <p>
+          Many contributors, witting or not, including Chris Brown, Paul Figura,
+          Rachel Hall, Tammy Heinsohn, Berkley Moore, Peter Ross, Terre Schill,
+          Samuel Sommers, Jenna Faith Strizak and Matthew Wojcik. Any and all errors
+          are mine, of course. And Samuel Sommers notes:
+        </p>
 
-    <blockquote>
-      Other Advent songs [from the 1991 edition] would include 49b, 117, 130,
-      149, 151, 232, 250, 291, 421, 438, 495, 502, 567, and 572. Other advent
-      hymns might include 102, 121, and 299. But when you consider that
-      traditional sermon topics for Sundays in Advent are the Four Last Things
-      (death, judgment, heaven and hell) one must grope to find a Sacred Harp
-      tune which isn’t an Advent song.
-    </blockquote>
-    <p>
-      —Will Fitzgerald, Christmas, 2005. Revised, Nov. 2006; December 2015;
-      December, 2021; December, 2025.
-    </p>
+        <blockquote>
+          Other Advent songs [from the 1991 edition] would include 49b, 117, 130,
+          149, 151, 232, 250, 291, 421, 438, 495, 502, 567, and 572. Other advent
+          hymns might include 102, 121, and 299. But when you consider that
+          traditional sermon topics for Sundays in Advent are the Four Last Things
+          (death, judgment, heaven and hell) one must grope to find a Sacred Harp
+          tune which isn’t an Advent song.
+        </blockquote>
+        <p>
+          —Will Fitzgerald, Christmas, 2005. Revised, Nov. 2006; December 2015;
+          December, 2021; December, 2025.
+        </p>
 
-    This file is available
-    <a
-      href="https://docs.google.com/spreadsheets/d/1cTKrzwv2HooBDr7kAva_--bMI1DgM_LKcAsAZtaKZ4U/edit?usp=sharing"
-      >as a Google Sheet</a
-    >.
-    <hr />
-    <section
-      class="footnotes"
-      role="doc-endnotes"
-      aria-labelledby="footnotes-heading"
-    >
-      <h4 id="footnotes-heading">Footnotes</h4>
-      <ol>
-        <li id="milford-note" tabindex="-1">
-          Written as an Easter hymn. Chris Brown and Matthew Wojcik noted that
-          Milford’s poetry was “An Hymn for Easter Day,” which explains why “If
-          Angels sung a Savior’s birth/on that auspicious morn/We well may
-          imitate their birth/Now he <i>again</i> is born.”
-          <a href="#milford" role="doc-backlink" aria-label="Back to Milford"
-            >↩ Milford</a
-          >
-          <a href="#newbury" role="doc-backlink" aria-label="Back to Newbury"
-            >↩ Newbury</a
-          >
-        </li>
-        <li id="raymond-note" tabindex="-1">
-          Tune is similar to Cooper Book 198, but a different text.
-          <a href="#raymond" role="doc-backlink" aria-label="Back to Raymond"
-            >↩ Raymond</a
-          >
-        </li>
-        <li id="star-east-note" tabindex="-1">
-          What the Cooper Book and the 2025 edition of The Sacred Harp call
-          <i>Star in the East</i> is called <i>The Shepherd’s Star</i> in The
-          Shenandoah Harmony. <i>Star in the East</i> in The Shenandoah Harmony
-          is a minor tune.
+        <p>
           <a
-            href="#shepherds-star"
-            role="doc-backlink"
-            aria-label="Back to The Shepherd’s Star"
-            >↩ The Shepherd’s Star</a
+            href="https://docs.google.com/spreadsheets/d/1cTKrzwv2HooBDr7kAva_--bMI1DgM_LKcAsAZtaKZ4U/edit?usp=sharing"
+            >Open the tune list in Google Sheets</a
           >
-          <a
-            href="#stareast"
-            role="doc-backlink"
-            aria-label="Back to Star in the East (Major)"
-            >↩ Star in the East (Major)</a
-          >
-          <a
-            href="#stareast-minor"
-            role="doc-backlink"
-            aria-label="Back to Star in the East (Minor)"
-            >↩ Star in the East (Minor)</a
-          >
-        </li>
-      </ol>
-    </section>
+        </p>
+        <section
+          class="footnotes"
+          role="doc-endnotes"
+          aria-labelledby="footnotes-heading"
+        >
+          <h3 id="footnotes-heading">Footnotes</h3>
+          <ol>
+            <li id="milford-note" tabindex="-1">
+              Written as an Easter hymn. Chris Brown and Matthew Wojcik noted that
+              Milford’s poetry was “An Hymn for Easter Day,” which explains why “If
+              Angels sung a Savior’s birth/on that auspicious morn/We well may
+              imitate their birth/Now he <i>again</i> is born.”
+              <a href="#milford" role="doc-backlink" aria-label="Back to Milford"
+                >↩ Milford</a
+              >
+              <a href="#newbury" role="doc-backlink" aria-label="Back to Newbury"
+                >↩ Newbury</a
+              >
+            </li>
+            <li id="raymond-note" tabindex="-1">
+              Tune is similar to Cooper Book 198, but a different text.
+              <a href="#raymond" role="doc-backlink" aria-label="Back to Raymond"
+                >↩ Raymond</a
+              >
+            </li>
+            <li id="star-east-note" tabindex="-1">
+              What the Cooper Book and the 2025 edition of The Sacred Harp call
+              <i>Star in the East</i> is called <i>The Shepherd’s Star</i> in The
+              Shenandoah Harmony. <i>Star in the East</i> in The Shenandoah Harmony
+              is a minor tune.
+              <a
+                href="#shepherds-star"
+                role="doc-backlink"
+                aria-label="Back to The Shepherd’s Star"
+                >↩ The Shepherd’s Star</a
+              >
+              <a
+                href="#stareast"
+                role="doc-backlink"
+                aria-label="Back to Star in the East (Major)"
+                >↩ Star in the East (Major)</a
+              >
+              <a
+                href="#stareast-minor"
+                role="doc-backlink"
+                aria-label="Back to Star in the East (Minor)"
+                >↩ Star in the East (Minor)</a
+              >
+            </li>
+          </ol>
+        </section>
+      </section>
+    </main>
 
     <script>
       const bookFilter = document.querySelector("#tune-book");
       const tuneTable = document.querySelector("#seasonal-tunes");
+      const tableScroll = tuneTable.closest(".tune-table-scroll");
+      const scrollHint = document.querySelector("#tune-scroll-hint");
       const tuneCount = document.querySelector("#tune-count");
       const tuneBody = tuneTable.tBodies[0];
       const sortableHeaders = Array.from(tuneTable.tHead.rows[0].cells).slice(
@@ -745,9 +771,43 @@
 
       function updateTuneBook() {
         const selectedColumn = Number(bookFilter.value);
+        tableScroll.toggleAttribute("data-comparison", selectedColumn === 0);
         if (selectedColumn && sortColumn) sortColumn = selectedColumn;
         filterTunes(selectedColumn);
         sortTunes();
+        tableScroll.scrollLeft = 0;
+      }
+
+      function updateTableScroll() {
+        const canScroll = tableScroll.scrollWidth > tableScroll.clientWidth;
+        scrollHint.hidden = !canScroll;
+        tableScroll.tabIndex = canScroll ? 0 : -1;
+        if (canScroll) {
+          tableScroll.setAttribute("aria-describedby", scrollHint.id);
+        } else {
+          tableScroll.removeAttribute("aria-describedby");
+        }
+      }
+
+      function revealFootnoteReference(hash) {
+        const reference = document.getElementById(hash.slice(1));
+        if (
+          !reference?.matches('[role="doc-noteref"]') ||
+          !reference.closest("[hidden]")
+        ) {
+          return;
+        }
+
+        bookFilter.value = "0";
+        updateTuneBook();
+        return reference;
+      }
+
+      function locateFootnoteReference() {
+        revealFootnoteReference(window.location.hash)?.scrollIntoView({
+          block: "center",
+          inline: "nearest",
+        });
       }
 
       sortableHeaders.forEach((header, column) => {
@@ -776,17 +836,18 @@
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
             return;
 
-          const reference = document.getElementById(backlink.hash.slice(1));
-          if (reference.closest("[hidden]")) {
-            bookFilter.value = "0";
-            updateTuneBook();
-          }
+          revealFootnoteReference(backlink.hash);
         });
       }
 
       bookFilter.addEventListener("change", updateTuneBook);
       updateTuneBook();
       bookFilter.closest(".tune-table-controls").hidden = false;
+      const tableSizeObserver = new ResizeObserver(updateTableScroll);
+      tableSizeObserver.observe(tableScroll);
+      tableSizeObserver.observe(tuneTable);
+      window.addEventListener("hashchange", locateFootnoteReference);
+      locateFootnoteReference();
     </script>
   </body>
 </html>

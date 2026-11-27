@@ -1,116 +1,261 @@
+:root {
+  color-scheme: light dark;
+  --paper: #fafaf9;
+  --surface: #f5f5f4;
+  --hover: #e7e5e4;
+  --line: #e7e5e4;
+  --ink: #1c1917;
+  --muted: rgb(28 25 23 / 72%);
+  --control-border: rgb(28 25 23 / 48%);
+  --accent: #8b2332;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0c0a09;
+    --surface: #1c1917;
+    --hover: #292524;
+    --line: #292524;
+    --ink: #fafaf9;
+    --muted: rgb(250 250 249 / 72%);
+    --control-border: rgb(250 250 249 / 48%);
+    --accent: #f3a1ad;
+  }
+}
+
 body {
-  font-family: Georgia, serif;
-  line-height: 1.6;
-  color: #333;
-  max-width: 1000px;
+  max-width: 67rem;
   margin: 0 auto;
-  padding: 20px;
-  background-color: #fdfdfd;
+  padding: 24px 16px 64px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.6 "IBM Plex Sans", system-ui, sans-serif;
 }
 
-h3,
-h4 {
-  text-align: center;
-  color: #2c3e50;
-}
-
+h1,
+h2,
 h3 {
-  margin-top: 1em;
-  margin-bottom: 0.5em;
-}
-
-h4 {
-  font-weight: normal;
-  margin-top: 0;
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.15;
+  text-wrap: balance;
 }
 
 p {
-  margin-bottom: 1em;
+  margin: 0;
 }
 
-.quote {
-  text-align: center;
-  margin: 20px 0;
+.page-intro {
+  display: grid;
+  gap: 12px;
+  margin-block-end: 24px;
 }
 
-.tune-table-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
+.page-intro h1 {
+  max-width: 22ch;
+  font-size: clamp(1.875rem, 1.25rem + 3vw, 3rem);
+  letter-spacing: -0.025em;
 }
 
+.page-intro p {
+  max-width: 60ch;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.page-intro .quote {
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+:is(a, button, select) {
+  touch-action: manipulation;
+}
+
+:is(h1, h2, h3)[id],
+.tune-table-scroll {
+  scroll-margin-block-start: 12px;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-start: 16px;
+  z-index: 2;
+  padding: 8px;
+  background: var(--paper);
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+}
+
+.tune-table-controls,
 .tune-table-field {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }
 
+.tune-table-controls {
+  justify-content: space-between;
+  column-gap: 16px;
+  margin-block-end: 8px;
+}
+
 .tune-table-controls label {
-  font-weight: bold;
+  font-weight: 500;
 }
 
 .tune-table-controls select {
+  min-height: 44px;
+  max-width: 100%;
   padding: 6px 8px;
+  border: 1px solid var(--control-border);
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--ink);
   font: inherit;
-  color: inherit;
 }
 
-.tune-table-controls[hidden],
-#seasonal-tunes [hidden] {
-  display: none;
+#tune-count,
+.scroll-hint,
+.page-number-key {
+  color: var(--muted);
+  font-size: 0.875rem;
 }
 
-center {
-  /* Overriding the deprecated center tag behavior if possible,
-       but better to let it be or replace it.
-       For now, we style the content within. */
+.scroll-hint {
+  margin-block: 4px 8px;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 .tune-table-scroll {
-  margin: 20px 0;
   overflow-x: auto;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  border-block-start: 2px solid var(--accent);
 }
 
-.tune-table-scroll:focus-visible {
-  outline: 2px solid #8b0000;
-  outline-offset: 2px;
-}
-
-table {
+#seasonal-tunes {
   width: 100%;
-  border-collapse: collapse;
-  background-color: #fff;
-  font-size: 0.95em;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 1rem;
+  line-height: 1.45;
 }
 
-th,
-td {
-  padding: 10px 12px;
+#seasonal-tunes :is(th, td) {
+  padding: 8px;
+  border-block-end: 1px solid var(--line);
   text-align: left;
-  border-bottom: 1px solid #ddd;
+  vertical-align: top;
 }
 
-th {
-  background-color: #8b0000; /* Dark red */
-  color: #ffffff;
-  font-weight: bold;
-  white-space: nowrap;
+#seasonal-tunes thead tr {
+  background: var(--surface);
 }
 
-.sortable-heading {
+#seasonal-tunes tbody tr {
+  background-color: var(--paper);
+}
+
+#seasonal-tunes tbody tr:nth-child(even of :not([hidden])) {
+  background-color: var(--surface);
+}
+
+#seasonal-tunes tbody tr:hover {
+  background-color: var(--hover);
+}
+
+#seasonal-tunes thead th {
+  font-weight: 500;
+  vertical-align: middle;
+}
+
+#seasonal-tunes tbody th {
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+#seasonal-tunes :is(th, td):nth-child(n + 2):nth-child(-n + 5) {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+#seasonal-tunes thead th:nth-child(n + 2):nth-child(-n + 5) {
+  width: clamp(4.25rem, 16vw, 9rem);
+}
+
+#seasonal-tunes :is(th, td):last-child {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+#seasonal-tunes thead th:last-child {
+  width: 36%;
+  font-weight: 400;
+}
+
+.tune-table-scroll[data-comparison] {
+  --tune-column-width: clamp(7rem, 32vw, 12rem);
+  scroll-padding-inline-start: var(--tune-column-width);
+}
+
+[data-comparison] #seasonal-tunes {
+  min-inline-size: 42rem;
+}
+
+[data-comparison] #seasonal-tunes tr > :first-child {
+  position: sticky;
+  z-index: 1;
+  inset-inline-start: 0;
+  background: inherit;
+  border-inline-end: 1px solid var(--line);
+}
+
+[data-comparison] #seasonal-tunes thead th:first-child {
+  width: var(--tune-column-width);
+}
+
+[data-comparison] #seasonal-tunes thead th:nth-child(n + 2):nth-child(-n + 5) {
+  width: auto;
+}
+
+[data-comparison] #seasonal-tunes thead th:last-child {
+  width: clamp(5.5rem, 24vw, 13rem);
+}
+
+#seasonal-tunes th.sortable-heading {
   padding: 0;
 }
 
 .table-sort {
-  -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  padding: 10px 12px;
+  min-height: 44px;
+  padding: 8px;
   border: 0;
   border-radius: 0;
-  background: none;
+  background: transparent;
   color: inherit;
   font: inherit;
   text-align: inherit;
@@ -119,26 +264,24 @@ th {
 
 .table-sort:hover {
   text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 .table-sort:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: -4px;
+  outline-offset: -3px;
 }
 
 .sort-indicator {
-  display: inline-block;
-  width: 1em;
-  margin-left: 0.25em;
-  text-align: center;
-}
-
-.sortable-heading:not([aria-sort]) .sort-indicator {
-  opacity: 0.65;
+  margin-inline-start: 4px;
+  color: var(--muted);
 }
 
 .sort-indicator::after {
   content: "↕";
+}
+
+th[aria-sort] .sort-indicator {
+  color: var(--accent);
 }
 
 th[aria-sort="ascending"] .sort-indicator::after {
@@ -149,111 +292,82 @@ th[aria-sort="descending"] .sort-indicator::after {
   content: "↓";
 }
 
-tr:nth-child(even) {
-  background-color: #f9f9f9;
+.page-number-key {
+  margin-block-start: 8px;
 }
 
-tr:hover {
-  background-color: #f1f1f1;
+.page-notes {
+  display: grid;
+  gap: 16px;
+  max-width: 60ch;
+  margin-block-start: 40px;
+  padding-block-start: 24px;
+  border-block-start: 1px solid var(--line);
 }
 
-/* Center the edition columns */
-td:nth-child(2),
-td:nth-child(3),
-td:nth-child(4),
-td:nth-child(5) {
-  text-align: center;
+.page-notes h2 {
+  font-size: 1.375rem;
 }
 
-th:nth-child(2),
-th:nth-child(3),
-th:nth-child(4),
-th:nth-child(5) {
-  text-align: center;
+.page-notes h3 {
+  font-size: 1.125rem;
 }
 
-#seasonal-tunes :is(th, td):last-child {
-  font-size: 0.85em;
-  line-height: 1.4;
-}
-
-#seasonal-tunes th:last-child {
-  color: #f5dbdb;
-  font-weight: normal;
-}
-
-#seasonal-tunes td:last-child {
-  color: #666;
-}
-
-a {
-  color: #8b0000;
-  text-decoration: none;
-}
-
-a:hover {
-  text-decoration: underline;
+blockquote {
+  margin: 0;
+  padding-inline-start: 16px;
+  border-inline-start: 2px solid var(--accent);
+  color: var(--muted);
+  font-style: italic;
 }
 
 .footnote-ref {
   line-height: 0;
 }
 
-.footnote-ref a {
-  color: inherit;
-  text-decoration: underline;
+.footnote-ref a:target,
+.footnotes li:target {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
-.footnotes h4 {
-  text-align: left;
-  font-weight: bold;
+.footnotes ol {
+  margin-block: 8px 0;
+  padding-inline-start: 24px;
 }
 
 .footnotes li + li {
-  margin-top: 0.75em;
+  margin-block-start: 12px;
 }
 
 .footnotes [role="doc-backlink"] {
   display: inline-block;
-  margin-inline-start: 0.5em;
+  margin-inline-start: 8px;
 }
 
-blockquote {
-  background: #f5f5f5;
-  border-left: 5px solid #8b0000;
-  margin: 1.5em 20px;
-  padding: 10px 20px;
-  font-style: italic;
-}
-
-@media screen and (max-width: 768px) {
+@media (min-width: 48rem) {
   body {
-    padding: 10px;
+    padding: 48px 32px 64px;
   }
 
-  table {
-    font-size: 1em;
+  .page-intro {
+    margin-block-end: 32px;
   }
 
-  th,
-  td,
+  .page-intro h1 {
+    max-width: 30ch;
+  }
+
+  #seasonal-tunes :is(th, td),
   .table-sort {
-    padding: 7px 8px;
+    padding-inline: 12px;
   }
 
-  th {
-    white-space: normal;
+  #seasonal-tunes thead th:last-child {
+    width: 40%;
   }
 
-  #seasonal-tunes :is(th, td):last-child {
-    font-size: 0.9em;
-  }
-
-  #seasonal-tunes th:last-child {
-    width: 38%;
-  }
-
-  #seasonal-tunes td:last-child {
-    overflow-wrap: anywhere;
+  [data-comparison] #seasonal-tunes thead th:last-child {
+    width: 30%;
   }
 }
