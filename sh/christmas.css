@@ -33,6 +33,34 @@ p {
   margin: 20px 0;
 }
 
+.tune-table-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.tune-table-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tune-table-controls label {
+  font-weight: bold;
+}
+
+.tune-table-controls select {
+  padding: 6px 8px;
+  font: inherit;
+  color: inherit;
+}
+
+.tune-table-controls[hidden],
+#seasonal-tunes [hidden] {
+  display: none;
+}
+
 center {
   /* Overriding the deprecated center tag behavior if possible,
        but better to let it be or replace it.
@@ -60,6 +88,49 @@ th {
   color: #ffffff;
   font-weight: bold;
   white-space: nowrap;
+}
+
+.sortable-heading {
+  padding: 0;
+}
+
+.table-sort {
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.table-sort:hover {
+  background-color: rgb(255 255 255 / 15%);
+}
+
+.table-sort:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+.sort-indicator {
+  display: inline-block;
+  width: 1em;
+  margin-left: 0.25em;
+  text-align: center;
+}
+
+.sort-indicator::after {
+  content: "↕";
+}
+
+th[aria-sort="ascending"] .sort-indicator::after {
+  content: "↑";
+}
+
+th[aria-sort="descending"] .sort-indicator::after {
+  content: "↓";
 }
 
 tr:nth-child(even) {
@@ -94,6 +165,29 @@ a:hover {
   text-decoration: underline;
 }
 
+.footnote-ref {
+  line-height: 0;
+}
+
+.footnote-ref a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.footnotes h4 {
+  text-align: left;
+  font-weight: bold;
+}
+
+.footnotes li + li {
+  margin-top: 0.75em;
+}
+
+.footnotes [role="doc-backlink"] {
+  display: inline-block;
+  margin-inline-start: 0.5em;
+}
+
 blockquote {
   background: #f5f5f5;
   border-left: 5px solid #8b0000;
@@ -117,19 +211,34 @@ blockquote {
     display: block;
   }
 
-  /* Hide table headers */
-  thead tr {
-    position: absolute;
-    top: -9999px;
-    left: -9999px;
-  }
-
   tr {
     margin-bottom: 15px;
     border: 1px solid #ddd;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
     border-radius: 8px;
     background-color: #fff;
+    overflow: hidden;
+  }
+
+  /* Keep the sortable headers available above the tune cards. */
+  #seasonal-tunes:not(.sortable) thead,
+  #seasonal-tunes thead th:last-child {
+    display: none;
+  }
+
+  #seasonal-tunes thead tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  #seasonal-tunes thead th {
+    border: 0;
+    border-radius: 4px;
     overflow: hidden;
   }
 

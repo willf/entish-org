@@ -1,5 +1,6 @@
 <html>
   <head>
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Advent, Christmas and other shape note tunes of the season</title>
     <link rel="stylesheet" type="text/css" href="christmas.css" />
@@ -23,15 +24,29 @@
       >
     </p>
 
-    <table>
+    <div class="tune-table-controls" hidden>
+      <div class="tune-table-field">
+        <label for="tune-book">Tune book</label>
+        <select id="tune-book" aria-controls="seasonal-tunes">
+          <option value="0">All tune books</option>
+          <option value="1" selected>2025 Edition</option>
+          <option value="2">1991 Edition</option>
+          <option value="3">Cooper</option>
+          <option value="4">Shenandoah</option>
+        </select>
+      </div>
+      <span id="tune-count" role="status"></span>
+    </div>
+
+    <table id="seasonal-tunes">
       <thead>
         <tr>
-          <th>Tune name</th>
-          <th>2025 Edition</th>
-          <th>1991 Edition</th>
-          <th>Cooper</th>
-          <th>Shenandoah</th>
-          <th>Text hints</th>
+          <th scope="col">Tune name</th>
+          <th scope="col">2025 Edition</th>
+          <th scope="col">1991 Edition</th>
+          <th scope="col">Cooper</th>
+          <th scope="col">Shenandoah</th>
+          <th scope="col">Text hints</th>
         </tr>
       </thead>
       <tbody>
@@ -135,7 +150,6 @@
           <td>–</td>
           <td>“’Hark!’ the herald angels sing…”</td>
         </tr>
-        <tr></tr>
         <tr>
           <td>Easton</td>
           <td>259</td>
@@ -234,7 +248,9 @@
           <td>–</td>
           <td>
             “If angels sung a Savior’s birth…we well may imitate their mirth”
-            [1]
+            <sup class="footnote-ref">
+              <a id="milford" href="#milford-note" role="doc-noteref" aria-label="Footnote 1">1</a>
+            </sup>
           </td>
         </tr>
         <tr>
@@ -269,7 +285,9 @@
           <td>-</td>
           <td>
             “If angels sung a Savior’s birth…we well may imitate their mirth”
-            [1]
+            <sup class="footnote-ref">
+              <a id="newbury" href="#milford-note" role="doc-noteref" aria-label="Footnote 1">1</a>
+            </sup>
           </td>
         </tr>
         <tr>
@@ -332,7 +350,11 @@
           <td>Raymond</td>
           <td>441</td>
           <td>441</td>
-          <td>[2]</td>
+          <td>
+            <sup class="footnote-ref">
+              <a id="raymond" href="#raymond-note" role="doc-noteref" aria-label="Footnote 2">2</a>
+            </sup>
+          </td>
           <td>–</td>
           <td>“Hark, the glad sound! the Savior comes…”</td>
         </tr>
@@ -361,7 +383,12 @@
           <td>“The angels in glory repeat the glad story…”</td>
         </tr>
         <tr>
-          <td>Shepherd’s Star, The [3]</td>
+          <td>
+            Shepherd’s Star, The
+            <sup class="footnote-ref">
+              <a id="shepherds-star" href="#star-east-note" role="doc-noteref" aria-label="Footnote 3">3</a>
+            </sup>
+          </td>
           <td>–</td>
           <td>–</td>
           <td></td>
@@ -425,7 +452,12 @@
           <td>“Joy to the earth, the Savior reigns”</td>
         </tr>
         <tr>
-          <td>Star in the East (Major) [3]</td>
+          <td>
+            Star in the East (Major)
+            <sup class="footnote-ref">
+              <a id="stareast" href="#star-east-note" role="doc-noteref" aria-label="Footnote 3">3</a>
+            </sup>
+          </td>
           <td>51</td>
           <td>–</td>
           <td>175</td>
@@ -433,7 +465,12 @@
           <td>“Go worship the Babe in the manger”</td>
         </tr>
         <tr>
-          <td>Star in the East (Minor) [3]</td>
+          <td>
+            Star in the East (Minor)
+            <sup class="footnote-ref">
+              <a id="stareast-minor" href="#star-east-note" role="doc-noteref" aria-label="Footnote 3">3</a>
+            </sup>
+          </td>
           <td>–</td>
           <td>–</td>
           <td>–</td>
@@ -519,22 +556,160 @@
       >as a Google Sheet</a
     >.
     <hr />
-    <p>
-      <a name="milford-note" href="#milford">1</a>: Written as an Easter hymn.
-      Chris Brown and Matthew Wojcik noted that Milford’s poetry was “An Hymn
-      for Easter Day,” which explains why “If Angels sung a Savior’s birth/on
-      that auspicious morn/We well may imitate their birth/Now he
-      <i>again</i> is born.”
-    </p>
-    <p>
-      <a name="raymond-note" href="#raymond">2</a>: Tune is similar to Cooper
-      Book 198, but a different text.
-    </p>
-    <p>
-      <a name="star-east-note" href="#stareast">3</a>: What the Cooper Book and
-      the 2025 edition of The Sacred Harp call <i>Star in the East</i> is called
-      <i>The Shepherd’s Star</i> in The Shenandoah Harmony.
-      <i>Star in the East</i> in The Shenandoah Harmony is a minor tune.
-    </p>
+    <section class="footnotes" role="doc-endnotes" aria-labelledby="footnotes-heading">
+      <h4 id="footnotes-heading">Footnotes</h4>
+      <ol>
+        <li id="milford-note" tabindex="-1">
+          Written as an Easter hymn. Chris Brown and Matthew Wojcik noted that
+          Milford’s poetry was “An Hymn for Easter Day,” which explains why
+          “If Angels sung a Savior’s birth/on that auspicious morn/We well may
+          imitate their birth/Now he <i>again</i> is born.”
+          <a href="#milford" role="doc-backlink" aria-label="Back to Milford">↩ Milford</a>
+          <a href="#newbury" role="doc-backlink" aria-label="Back to Newbury">↩ Newbury</a>
+        </li>
+        <li id="raymond-note" tabindex="-1">
+          Tune is similar to Cooper Book 198, but a different text.
+          <a href="#raymond" role="doc-backlink" aria-label="Back to Raymond">↩ Raymond</a>
+        </li>
+        <li id="star-east-note" tabindex="-1">
+          What the Cooper Book and the 2025 edition of The Sacred Harp call
+          <i>Star in the East</i> is called <i>The Shepherd’s Star</i> in The
+          Shenandoah Harmony. <i>Star in the East</i> in The Shenandoah Harmony
+          is a minor tune.
+          <a href="#shepherds-star" role="doc-backlink" aria-label="Back to The Shepherd’s Star">↩ The Shepherd’s Star</a>
+          <a href="#stareast" role="doc-backlink" aria-label="Back to Star in the East (Major)">↩ Star in the East (Major)</a>
+          <a href="#stareast-minor" role="doc-backlink" aria-label="Back to Star in the East (Minor)">↩ Star in the East (Minor)</a>
+        </li>
+      </ol>
+    </section>
+
+    <script>
+      const bookFilter = document.querySelector("#tune-book");
+      const tuneTable = document.querySelector("#seasonal-tunes");
+      const tuneCount = document.querySelector("#tune-count");
+      const tuneBody = tuneTable.tBodies[0];
+      const sortableHeaders = Array.from(tuneTable.tHead.rows[0].cells).slice(0, 5);
+      const tuneNameOrder = new Intl.Collator("en", { sensitivity: "base" });
+      const tunes = Array.from(tuneBody.rows, (row) => ({
+        row,
+        name: readTuneCell(row.cells[0]),
+        pages: Array.from(row.cells).slice(1, 5).map(readPage),
+      }));
+      let sortColumn = 0;
+      let sortDirection = 1;
+
+      function readTuneCell(cell) {
+        const content = cell.cloneNode(true);
+        for (const reference of content.querySelectorAll(".footnote-ref")) {
+          reference.remove();
+        }
+        return content.textContent.trim();
+      }
+
+      function readPage(cell) {
+        const match = /^(\d+)([tb])?$/.exec(readTuneCell(cell));
+        if (!match) return null;
+
+        const [, number, position] = match;
+        return { number: Number(number), isBottom: position === "b" };
+      }
+
+      function comparePages(first, second, direction) {
+        if (!first || !second) return Number(!first) - Number(!second);
+
+        return (
+          direction * (first.number - second.number) ||
+          Number(first.isBottom) - Number(second.isBottom)
+        );
+      }
+
+      function sortTunes() {
+        tunes.sort((first, second) => {
+          const nameOrder = tuneNameOrder.compare(first.name, second.name);
+          if (sortColumn === 0) return sortDirection * nameOrder;
+
+          return (
+            comparePages(
+              first.pages[sortColumn - 1],
+              second.pages[sortColumn - 1],
+              sortDirection,
+            ) || nameOrder
+          );
+        });
+        tuneBody.append(...tunes.map(({ row }) => row));
+
+        sortableHeaders.forEach((header, column) => {
+          if (column === sortColumn) {
+            header.setAttribute(
+              "aria-sort",
+              sortDirection === 1 ? "ascending" : "descending",
+            );
+          } else {
+            header.removeAttribute("aria-sort");
+          }
+        });
+      }
+
+      function filterTunes(selectedColumn) {
+        let visibleTunes = 0;
+
+        for (const { row, pages } of tunes) {
+          row.hidden = selectedColumn !== 0 && !pages[selectedColumn - 1];
+          visibleTunes += Number(!row.hidden);
+        }
+
+        for (const row of tuneTable.rows) {
+          for (let column = 1; column <= 4; column++) {
+            row.cells[column].hidden =
+              selectedColumn !== 0 && column !== selectedColumn;
+          }
+        }
+
+        tuneCount.textContent = `${visibleTunes} tunes`;
+      }
+
+      function updateTuneBook() {
+        const selectedColumn = Number(bookFilter.value);
+        if (selectedColumn && sortColumn) sortColumn = selectedColumn;
+        filterTunes(selectedColumn);
+        sortTunes();
+      }
+
+      sortableHeaders.forEach((header, column) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "table-sort";
+
+        const indicator = document.createElement("span");
+        indicator.className = "sort-indicator";
+        indicator.setAttribute("aria-hidden", "true");
+        button.append(header.textContent.trim(), indicator);
+
+        button.addEventListener("click", () => {
+          sortDirection = column === sortColumn ? -sortDirection : 1;
+          sortColumn = column;
+          sortTunes();
+        });
+        header.replaceChildren(button);
+        header.classList.add("sortable-heading");
+      });
+
+      for (const backlink of document.querySelectorAll('[role="doc-backlink"]')) {
+        backlink.addEventListener("click", (event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+          const reference = document.getElementById(backlink.hash.slice(1));
+          if (reference.closest("[hidden]")) {
+            bookFilter.value = "0";
+            updateTuneBook();
+          }
+        });
+      }
+
+      bookFilter.addEventListener("change", updateTuneBook);
+      updateTuneBook();
+      tuneTable.classList.add("sortable");
+      bookFilter.closest(".tune-table-controls").hidden = false;
+    </script>
   </body>
 </html>
