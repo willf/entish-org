@@ -232,7 +232,7 @@ blockquote {
   }
 
   table {
-    font-size: 0.9em;
+    font-size: 1em;
   }
 
   th,
@@ -243,6 +243,10 @@ blockquote {
 
   th {
     white-space: normal;
+  }
+
+  #seasonal-tunes :is(th, td):last-child {
+    font-size: 0.9em;
   }
 
   #seasonal-tunes th:last-child {
