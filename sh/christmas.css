@@ -67,12 +67,21 @@ center {
        For now, we style the content within. */
 }
 
+.tune-table-scroll {
+  margin: 20px 0;
+  overflow-x: auto;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.tune-table-scroll:focus-visible {
+  outline: 2px solid #8b0000;
+  outline-offset: 2px;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
-  margin: 20px 0;
   background-color: #fff;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
   font-size: 0.95em;
 }
 
@@ -95,10 +104,13 @@ th {
 }
 
 .table-sort {
+  -webkit-appearance: none;
+  appearance: none;
   width: 100%;
   padding: 10px 12px;
   border: 0;
-  background: transparent;
+  border-radius: 0;
+  background: none;
   color: inherit;
   font: inherit;
   text-align: inherit;
@@ -106,7 +118,7 @@ th {
 }
 
 .table-sort:hover {
-  background-color: rgb(255 255 255 / 15%);
+  text-decoration: underline;
 }
 
 .table-sort:focus-visible {
@@ -119,6 +131,10 @@ th {
   width: 1em;
   margin-left: 0.25em;
   text-align: center;
+}
+
+.sortable-heading:not([aria-sort]) .sort-indicator {
+  opacity: 0.65;
 }
 
 .sort-indicator::after {
@@ -154,6 +170,20 @@ th:nth-child(3),
 th:nth-child(4),
 th:nth-child(5) {
   text-align: center;
+}
+
+#seasonal-tunes :is(th, td):last-child {
+  font-size: 0.85em;
+  line-height: 1.4;
+}
+
+#seasonal-tunes th:last-child {
+  color: #f5dbdb;
+  font-weight: normal;
+}
+
+#seasonal-tunes td:last-child {
+  color: #666;
 }
 
 a {
@@ -196,106 +226,30 @@ blockquote {
   font-style: italic;
 }
 
-/* Mobile Responsive Styles - Card Layout */
 @media screen and (max-width: 768px) {
   body {
     padding: 10px;
   }
 
-  table,
-  thead,
-  tbody,
+  table {
+    font-size: 0.9em;
+  }
+
   th,
   td,
-  tr {
-    display: block;
+  .table-sort {
+    padding: 7px 8px;
   }
 
-  tr {
-    margin-bottom: 15px;
-    border: 1px solid #ddd;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-    border-radius: 8px;
-    background-color: #fff;
-    overflow: hidden;
+  th {
+    white-space: normal;
   }
 
-  /* Keep the sortable headers available above the tune cards. */
-  #seasonal-tunes:not(.sortable) thead,
-  #seasonal-tunes thead th:last-child {
-    display: none;
+  #seasonal-tunes th:last-child {
+    width: 38%;
   }
 
-  #seasonal-tunes thead tr {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-  }
-
-  #seasonal-tunes thead th {
-    border: 0;
-    border-radius: 4px;
-    overflow: hidden;
-  }
-
-  td {
-    /* Behave like a "row" */
-    border: none;
-    border-bottom: 1px solid #eee;
-    position: relative;
-    padding: 10px 10px 10px 50%;
-    text-align: left;
-    min-height: 1.5em;
-  }
-
-  td:last-child {
-    border-bottom: none;
-  }
-
-  td:before {
-    /* Now like a table header */
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    width: 45%;
-    padding-right: 10px;
-    white-space: nowrap;
-    font-weight: bold;
-    color: #666;
-  }
-
-  /* Add labels for each column */
-  td:nth-of-type(2):before {
-    content: "2025 Edition";
-  }
-  td:nth-of-type(3):before {
-    content: "1991 Edition";
-  }
-  td:nth-of-type(4):before {
-    content: "Cooper";
-  }
-  td:nth-of-type(5):before {
-    content: "Shenandoah";
-  }
-  td:nth-of-type(6):before {
-    content: "Text hints";
-  }
-
-  /* Special styling for the Tune Name (1st column) to act as card header */
-  td:nth-of-type(1) {
-    background-color: #8b0000;
-    color: white;
-    padding: 12px 10px;
-    text-align: center;
-    font-size: 1.1em;
-    font-weight: bold;
-  }
-
-  td:nth-of-type(1):before {
-    content: none;
+  #seasonal-tunes td:last-child {
+    overflow-wrap: anywhere;
   }
 }
